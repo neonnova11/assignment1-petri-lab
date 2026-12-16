@@ -28,7 +28,7 @@ public class PetriDish {
         if (index < 0 || index >= count) return null;
         return slots[index];
     }
-
+    {
 public void feedAll(int portion) {
     for (int i = 0; i < count; i++) slots[i].eat(portion);
 }
