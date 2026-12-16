@@ -12,10 +12,21 @@ public class PetriDish {
         this.tickNumber = 0;
     }
 
-    public String getLabel() { return label; }
-    public int getCount() { return count; }
-    public int getTickNumber() { return tickNumber; }
-    public int getCapacity() { return slots.length; }
+    public String getLabel() {
+        return label;
+    }
+
+    public int getCount() {
+        return count;
+    }
+
+    public int getTickNumber() {
+        return tickNumber;
+    }
+
+    public int getCapacity() {
+        return slots.length;
+    }
 
     public boolean add(Microbe m) {
         if (m == null || count >= slots.length) return false;
@@ -28,7 +39,7 @@ public class PetriDish {
         if (index < 0 || index >= count) return null;
         return slots[index];
     }
-    {
+}
 public void feedAll(int portion) {
     for (int i = 0; i < count; i++) slots[i].eat(portion);
 }
