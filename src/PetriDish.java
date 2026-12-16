@@ -28,4 +28,53 @@ public class PetriDish {
         if (index < 0 || index >= count) return null;
         return slots[index];
     }
+
+public void feedAll(int portion) {
+    for (int i = 0; i < count; i++) slots[i].eat(portion);
+}
+
+public int tick() {
+    tickNumber++;
+    int before = count;
+
+    for (int i = 0; i < before; i++) {
+        slots[i].live();
+    }
+
+    int daughtersAdded = 0;
+
+    for (int i = 0; i < before; i++) {
+        Microbe daughter = slots[i].divide();
+
+        if (daughter != null && add(daughter)) {
+            daughtersAdded++;
+        }
+    }
+
+    return daughtersAdded;
+}
+
+public int countAlive() {
+    int aliveCount = 0;
+
+    for (int i = 0; i < count; i++) {
+        if (slots[i].isAlive()) aliveCount++;
+    }
+
+    return aliveCount;
+}
+
+public Microbe strongest() {
+    Microbe strongest = null;
+
+    for (int i = 0; i < count; i++) {
+        Microbe current = slots[i];
+
+        if (current.isAlive() &&
+                (strongest == null || current.getEnergy() > strongest.getEnergy())) {
+            strongest = current;
+        }
+    }
+
+    return strongest;
 }
