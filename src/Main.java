@@ -6,8 +6,8 @@ public class Main {
         System.out.println("Invalid input -> " + invalid);
         System.out.println();
 
-        // Replace StudentName with your own name before submission.
-        dish.add(new Microbe("StudentName", "E.coli", 100, 0.5));
+
+        dish.add(new Microbe("Asankhan Alan", "E.coli", 100, 0.5));
         dish.add(new Microbe("Rapid", "Bacillus", 95, 1.0));
         dish.add(new Microbe("Tiny", "E.coli", 80, 0.5));
         dish.add(new Microbe("Heavy", "Bacillus", 20, 10.0));
